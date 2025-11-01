@@ -1,0 +1,74 @@
+.photo-upload-section {
+  padding: 20px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.photo-upload-section h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+
+.photo-upload-section p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+
+.photo-upload-section input[type="file"] {
+  padding: 10px;
+  border: 2px dashed #007bff;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #fff;
+  transition: border 0.3s, background-color 0.3s;
+}
+
+.photo-upload-section input[type="file"]:hover {
+  border-color: #0056b3;
+  background-color: #f0f8ff;
+}
+
+/* Submit button */
+.photo-upload-section button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.photo-upload-section button:hover {
+  background-color: #0056b3;
+}
+
+.photo-upload-section button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Success / Error message */
+.photo-upload-section p.message {
+  margin-top: 20px;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.photo-upload-section p.success {
+  color: #28a745; /* Green for success */
+}
+
+.photo-upload-section p.error {
+  color: #dc3545; /* Red for error */
+}

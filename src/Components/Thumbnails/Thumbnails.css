@@ -1,0 +1,234 @@
+.thumbnails-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Headings */
+.thumbnails-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 28px;
+}
+
+.thumbnails-container h3 {
+  text-align: right;
+  margin-top: 20px;
+  font-size: 22px;
+  color: rgb(58, 26, 107);
+}
+
+
+.photos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.photo-row:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+
+.photo-row img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: transform 0.3s ease;
+}
+
+.photo-row img:hover {
+  transform: scale(1.05);
+}
+
+/* Dropdown */
+.photo-row select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+/* Price */
+.photo-row span {
+  font-weight: bold;
+  color: #007bff;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Remove button */
+.photo-row button {
+  padding: 6px 14px;
+  border: none;
+  background-color: #ff4d4f;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.photo-row button:hover {
+  background-color: #d9363e;
+}
+
+
+/* Change photo label */
+.photo-row label {
+  cursor: pointer;
+  color: rgb(58, 26, 107);
+  font-weight: 500;
+  position: relative;
+  padding: 6px 10px;
+  border: 1px solid #007bff;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.photo-row label:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+/* User input fields */
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.user-details input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 100%;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-details input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+/* Payment section */
+.payment-method {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  align-items: center;
+}
+
+.payment-method label {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Pay button */
+.pay-button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.pay-button:hover {
+  background-color: #0056b3;
+  transform: scale(1.03);
+}
+
+/* =========================
+   Mobile Styles (max-width 600px)
+   ========================= */
+@media (max-width: 600px) {
+  .thumbnails-container {
+    padding: 15px;
+  }
+
+  /* Photos Grid: 2 per row */
+  .photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* Photo card adjustments */
+  .photo-row {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-bottom: none;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+
+  .photo-row:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .photo-row img {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+  }
+
+  .photo-row select,
+  .photo-row span,
+  .photo-row button,
+  .photo-row label {
+    width: 100%;
+    text-align: center;
+    margin-top: 5px;
+  }
+
+  .user-details input {
+    font-size: 15px;
+  }
+
+  .payment-method {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pay-button {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  .thumbnails-container h3 {
+    text-align: center;
+  }
+}

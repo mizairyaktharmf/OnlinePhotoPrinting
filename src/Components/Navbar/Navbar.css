@@ -1,0 +1,139 @@
+.navbar {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+/* Logo */
+.nav-logo a {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #3a1a6b;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Nav Menu */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  transition: all 0.3s ease;
+}
+
+/* Nav Items */
+.nav-menu li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  transition: color 0.3s ease;
+}
+
+/* Underline Animation */
+.nav-menu li a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #3a1a6b;
+  transition: width 0.3s ease;
+}
+
+.nav-menu li a:hover::after,
+.nav-menu li a.active::after {
+  width: 100%;
+}
+
+.nav-menu li a:hover {
+  color: #3a1a6b;
+}
+
+/* Upload Button Style */
+.uploadBtn {
+  background: #3a1a6b;
+  color: white !important;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.uploadBtn:hover {
+  background: linear-gradient(135deg, #5a2acb, #a069ff);
+  transform: scale(1.05);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: #3a1a6b;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Hamburger animation */
+.bar1.active {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.bar2.active {
+  opacity: 0;
+}
+.bar3.active {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+
+
+/* for Mobile */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    flex-direction: column;
+    width: 100%;
+    background: white;
+    text-align: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .nav-menu.active {
+    max-height: 400px;
+    padding: 1rem 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-menu li {
+    margin: 1rem 0;
+  }
+}
