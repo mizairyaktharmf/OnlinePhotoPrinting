@@ -1,3 +1,6 @@
+/* ------------------------------
+   GLOBAL NAVBAR STYLES
+------------------------------ */
 .navbar {
   width: 100%;
   background: #fff;
@@ -17,7 +20,9 @@
   padding: 1rem 2rem;
 }
 
-/* Logo */
+/* ------------------------------
+   LOGO
+------------------------------ */
 .nav-logo a {
   font-size: 1.8rem;
   font-weight: 700;
@@ -26,7 +31,9 @@
   font-family: "Poppins", sans-serif;
 }
 
-/* Nav Menu */
+/* ------------------------------
+   NAV MENU (DESKTOP)
+------------------------------ */
 .nav-menu {
   display: flex;
   list-style: none;
@@ -79,7 +86,9 @@
   transform: scale(1.05);
 }
 
-/* Hamburger */
+/* ------------------------------
+   HAMBURGER (DESKTOP HIDDEN)
+------------------------------ */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -106,34 +115,80 @@
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
-
-
-/* for Mobile */
+/* ------------------------------
+   MOBILE VIEW
+------------------------------ */
 @media (max-width: 768px) {
+  /* ✅ Hamburger Box */
   .hamburger {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
   }
 
+  .hamburger:hover {
+    background: #f5f0ff;
+    transform: scale(1.05);
+  }
+
+  .bar {
+    width: 24px;
+    height: 3px;
+    background-color: #3a1a6b;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  /* ✅ Navigation Menu Box */
   .nav-menu {
     position: absolute;
     top: 70px;
-    right: 0;
+    right: 10px;
+    left: 10px;
     flex-direction: column;
-    width: 100%;
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
     text-align: center;
     max-height: 0;
     overflow: hidden;
-    transition: all 0.4s ease;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
   }
 
   .nav-menu.active {
     max-height: 400px;
     padding: 1rem 0;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
   }
 
   .nav-menu li {
     margin: 1rem 0;
+  }
+
+  .nav-menu li a {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #3a1a6b;
+    text-decoration: none;
+  }
+
+  /* ✅ Upload button (mobile) */
+  .uploadBtn {
+    background: linear-gradient(135deg, #5a2acb, #a069ff);
+    color: white !important;
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+  }
+
+  .uploadBtn:hover {
+    transform: scale(1.05);
   }
 }
