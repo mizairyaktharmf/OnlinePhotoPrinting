@@ -7,8 +7,9 @@ function PhotoUpload({ onUploadComplete }) {
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const cloudName = "YOUR_CLOUD_NAME"; 
-  const uploadPreset = "YOUR_UNSIGNED_PRESET"; 
+  // ✅ Your actual Cloudinary credentials
+  const cloudName = "ddsl3aj69";
+  const uploadPreset = "Online_Photo_Printing";
 
   const handleFileChange = (e) => {
     const files = Array.from(e.target.files);
@@ -34,6 +35,7 @@ function PhotoUpload({ onUploadComplete }) {
 
     try {
       const uploadedUrls = [];
+
       for (let i = 0; i < selectedFiles.length; i++) {
         const formData = new FormData();
         formData.append("file", selectedFiles[i]);
@@ -41,26 +43,25 @@ function PhotoUpload({ onUploadComplete }) {
 
         const response = await fetch(
           `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
-          {
-            method: "POST",
-            body: formData,
-          }
+          { method: "POST", body: formData }
         );
 
         const data = await response.json();
-        uploadedUrls.push(data.secure_url); // store URLs
+        if (data.secure_url) {
+          uploadedUrls.push(data.secure_url);
+        }
       }
 
       setMessage("✅ Upload successful!");
       setIsSuccess(true);
       setSelectedFiles([]);
 
-      // Trigger callback to show Thumbnails
+      // Trigger parent callback
       if (onUploadComplete) {
         onUploadComplete(uploadedUrls);
       }
     } catch (error) {
-      console.error(error);
+      console.error("Cloudinary Upload Error:", error);
       setMessage("❌ Upload failed. Please try again.");
       setIsSuccess(false);
     } finally {

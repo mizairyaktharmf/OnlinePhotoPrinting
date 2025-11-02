@@ -8,8 +8,10 @@ const sizePriceMap = {
   "8x10": 5,
 };
 
-function Thumbnails({ uploadedPhotos = [], cloudName, uploadPreset }) {
+function Thumbnails({ uploadedPhotos = [] }) {
   const navigate = useNavigate();
+  const cloudName = "ddsl3aj69";
+  const uploadPreset = "Online_Photo_Printing";
   const companyPhone = "+971562393573";
 
   const [photos, setPhotos] = useState(
@@ -32,6 +34,7 @@ function Thumbnails({ uploadedPhotos = [], cloudName, uploadPreset }) {
   const [paymentMethod, setPaymentMethod] = useState("card");
   const [uploadingIndex, setUploadingIndex] = useState(null);
 
+  // ======= Handle functions =======
   const handleSizeChange = (index, size) => {
     const updated = [...photos];
     updated[index].size = size;
@@ -56,6 +59,7 @@ function Thumbnails({ uploadedPhotos = [], cloudName, uploadPreset }) {
   const handleChangePhoto = async (index, file) => {
     if (!file) return;
     setUploadingIndex(index);
+
     try {
       const formData = new FormData();
       formData.append("file", file);
@@ -65,10 +69,13 @@ function Thumbnails({ uploadedPhotos = [], cloudName, uploadPreset }) {
         `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
         { method: "POST", body: formData }
       );
+
       const data = await response.json();
-      const updated = [...photos];
-      updated[index].url = data.secure_url;
-      setPhotos(updated);
+      if (data.secure_url) {
+        const updated = [...photos];
+        updated[index].url = data.secure_url;
+        setPhotos(updated);
+      }
     } catch (err) {
       console.error("Upload failed", err);
       alert("Upload failed. Try again.");
@@ -110,7 +117,7 @@ ${photosMsg}
   const saveOrder = () => {
     const message = constructOrderMessage();
     sessionStorage.setItem("orderMessage", message);
-    localStorage.setItem("lastOrderMessage", message); // persist across refresh
+    localStorage.setItem("lastOrderMessage", message);
   };
 
   const handlePayNow = () => {
@@ -120,13 +127,12 @@ ${photosMsg}
 
     saveOrder();
 
-    // Open Stripe in a new tab
+    // Stripe (opens in new tab)
     window.open(
       "https://buy.stripe.com/test_4gMcN5c7oa6GbbIgOq5gc00",
       "_blank"
     );
 
-    // Navigate to ThankYou page in current tab
     navigate("/thankyou");
   };
 
@@ -136,8 +142,6 @@ ${photosMsg}
       return alert("Fill all user details.");
 
     saveOrder();
-
-    // Navigate to ThankYou page first
     navigate("/thankyou");
   };
 
